@@ -16,11 +16,13 @@ OPTIONS=!sparkle
 OPTIONS=standout
 OPTIONS=use_darkgray
 OPTIONS=use_inverse
-OPTIONS=windowtype:curses
 OPTIONS=cursesgraphics
 OPTIONS=!hilite_pet
 OPTIONS=hilite_pile
 OPTIONS=perm_invent
+OPTIONS=windowtype:tty
+OPTIONS=vt_tiledata
+#OPTIONS=windowtype:curses
 #OPTIONS=IBMgraphics
 #OPTIONS=roguesymset:RogueIBM
 
