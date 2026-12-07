@@ -488,16 +488,28 @@ sb() {
   NONO_NO_SAVE_PROMPT=1 nono run --profile $profile $nono_args -- env DISABLE_AUTOUPDATER=1 claude --dangerously-skip-permissions "$@"
 }
 
-# Generic helper to ask an LLM about anything - install glow for best results
-# Uses ~/bin/llmcurl (plain curl + jq; picks a provider from ANTHROPIC_API_KEY,
+# One-shot LLM call: _llm <system prompt> <prompt>. Uses macOS `fm` (Apple
+# Foundation Model on Private Cloud Compute, falling back to on-device since
+# pcc only works from Terminal.app) when present, else ~/bin/llmcurl
+# (plain curl + jq; picks a provider from ANTHROPIC_API_KEY,
 # GEMINI_API_KEY/GOOGLE_API_KEY, OPENROUTER_API_KEY, or OPENAI_API_KEY).
+_llm() {
+  if _has fm; then
+    fm respond -m pcc --no-stream -i "$1" "$2" 2>/dev/null ||
+      fm respond -m system --no-stream -i "$1" "$2"
+  else
+    llmcurl -s "$1" "$2"
+  fi
+}
+
+# Generic helper to ask an LLM about anything - install glow for best results
 ask() {
   if [ $# = 0 ]; then
     echo "usage: ask <some question>"
     return 1
   fi
-  if ! _has llmcurl; then
-    echo "llmcurl not installed (~/bin/llmcurl)"
+  if ! _has fm && ! _has llmcurl; then
+    echo "neither fm nor llmcurl (~/bin/llmcurl) installed"
     return 1
   fi
   local formatter=cat
@@ -507,7 +519,7 @@ ask() {
     formatter=md2term
   fi
   local system_prompt="We are on the command line for a system identified as \`$(uname -a)\` with locale \`$LANG\`. Answer the following question. Be brief and concise."
-  llmcurl -s "$system_prompt" "$*" | eval $formatter
+  _llm "$system_prompt" "$*" | eval $formatter
 }
 
 # Ask an LLM with WebSearch tool enabled
@@ -537,19 +549,18 @@ askw() {
 }
 
 # AI helper for command line syntax, like "list subprocesses of pid 1234"
-# Uses ~/bin/llmcurl (plain curl + jq; see `ask` above for provider setup).
 cmd() {
   if [ $# = 0 ]; then
     echo "usage: cmd <some command description>"
     return 1
   fi
-  if ! _has llmcurl; then
-    echo "llmcurl not installed (~/bin/llmcurl)"
+  if ! _has fm && ! _has llmcurl; then
+    echo "neither fm nor llmcurl (~/bin/llmcurl) installed"
     return 1
   fi
   local system_prompt="We are on the command line for a system identified as \`$(uname -a)\` with locale \`$LANG\` using shell \`$SHELL\`. Show me a command line command for the following. Output ONLY the raw shell command with no explanation, no markdown, and no code fences."
   local out
-  out=$(llmcurl -s "$system_prompt" "$*")
+  out=$(_llm "$system_prompt" "$*")
 
   # Strip any stray markdown code-fence lines the model may have added.
   local -a lines filtered=()
