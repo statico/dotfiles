@@ -1,0 +1,31 @@
+{
+  "base_keymap": "VSCode",
+  "vim_mode": true,
+  "which_key": {
+    "enabled": true
+  },
+
+  // Appearance
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "One Dark"
+  },
+  "ui_font_size": 16,
+  "buffer_font_family": "Iosevka Term",
+  "buffer_font_size": 15,
+  "buffer_line_height": "standard",
+  "terminal": {
+    "font_family": "Iosevka Term",
+    "font_size": 15.0
+  },
+
+  // Editing, to match nvim
+  "relative_line_numbers": "enabled",
+  "vertical_scroll_margin": 15,
+  "use_smartcase_search": true,
+  "soft_wrap": "editor_width",
+  "tab_size": 2,
+  "format_on_save": "on",
+  "use_autoclose": false
+}

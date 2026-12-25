@@ -1,0 +1,115 @@
+// Mirrors the mappings in ../nvim/init.lua and the VS Code vim settings.
+[
+  {
+    "context": "vim_mode == normal && !menu",
+    "bindings": {
+      // Move by screen line, not file line
+      "j": ["vim::Down", { "display_lines": true }],
+      "k": ["vim::Up", { "display_lines": true }],
+
+      // Marks go to column, not just line
+      "'": ["vim::PushJump", { "line": false }],
+
+      // Finding things
+      ";": "file_finder::Toggle",
+      ", t": "file_finder::Toggle",
+      ", a": "pane::DeploySearch",
+      ", r": "project_symbols::Toggle",
+      ", c": "theme_selector::Toggle",
+      "alt-k": "pane::DeploySearch", // seeded with the word under the cursor
+
+      // EasyMotion-ish: labels every visible word
+      ", w": "vim::HelixJumpToWord",
+      ", b": "vim::HelixJumpToWord",
+      ", s": "vim::HelixJumpToWord",
+
+      // Buffers
+      "ctrl-e": "pane::AlternateFile",
+      "ctrl-n": "pane::ActivateNextItem",
+      "ctrl-p": "pane::ActivatePreviousItem",
+      "alt-w": "pane::CloseActiveItem",
+
+      // Window movement
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "alt-o": "workspace::ActivateNextPane",
+
+      // Emacs-like window bindings. Joining keeps the tabs, like closing a vim window.
+      "ctrl-x 0": "pane::JoinIntoNext",
+      "ctrl-x 1": "pane::JoinAll",
+      "ctrl-x 2": "pane::SplitDown",
+      "ctrl-x 3": "pane::SplitRight",
+      "ctrl-x o": "workspace::ActivateNextPane",
+
+      // Code
+      ", f": "editor::Format",
+      ", e": "editor::GoToDiagnostic",
+      "] g": "editor::GoToHunk",
+      "[ g": "editor::GoToPreviousHunk",
+      "g i": "editor::GoToImplementation",
+      "g r": "editor::FindAllReferences",
+      // Zed's own "g r" chords would make "g r" wait for a timeout
+      "g r a": null,
+      "g r i": null,
+      "g r n": null,
+      "g r r": null,
+      "g r t": null,
+      "space r n": "editor::Rename",
+      "space c a": "editor::ToggleCodeActions",
+      "space shift-d": "editor::GoToTypeDefinition",
+
+      // Toggles
+      "\\ e": "project_panel::Toggle",
+      "\\ shift-f": "pane::RevealInProjectPanel",
+      "\\ g": "editor::ToggleSelectedDiffHunks",
+      "\\ d": "git::Diff",
+      "\\ l": "editor::ToggleLineNumbers",
+      "\\ w": "editor::ToggleSoftWrap",
+      "\\ p": "workspace::ToggleCenteredLayout",
+      // Sort paragraph, using the visual mode binding below
+      "\\ i": ["workspace::SendKeystrokes", "v i p \\ shift-i escape"]
+    }
+  },
+  {
+    "context": "vim_mode == visual && !menu",
+    "bindings": {
+      ", f": "editor::FormatSelections",
+      "space c a": "editor::ToggleCodeActions",
+      "\\ shift-i": "editor::SortLinesCaseSensitive"
+    }
+  },
+  {
+    "context": "vim_mode == insert",
+    "bindings": {
+      "ctrl-a": ["editor::MoveToBeginningOfLine", { "stop_at_soft_wraps": false, "stop_at_indent": false }],
+      "ctrl-e": ["editor::MoveToEndOfLine", { "stop_at_soft_wraps": false }]
+    }
+  },
+  {
+    // Get back out of side panels. Terminals keep these keys for the shell.
+    "context": "Dock && !Terminal",
+    "bindings": {
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight"
+    }
+  },
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "\\ e": "project_panel::Toggle"
+    }
+  },
+  {
+    "context": "EmptyPane",
+    "bindings": {
+      ";": "file_finder::Toggle",
+      ", t": "file_finder::Toggle",
+      ", a": "pane::DeploySearch",
+      "\\ e": "project_panel::Toggle"
+    }
+  }
+]
