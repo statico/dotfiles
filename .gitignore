@@ -4,8 +4,7 @@
 .#*
 .DS_Store
 .aider*
-.claude/projects/
-.claude/settings.local.json
+.claude/
 .config/nvim/lazy-lock.json
 .config/nvim/nvim.log
 .config/nvim/pack/

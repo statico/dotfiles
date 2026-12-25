@@ -79,7 +79,7 @@ git clone --quiet --depth=1 https://github.com/zsh-users/zsh-completions .zsh-co
 echo "→ Creating symlinks..."
 for item in .* ; do
   case "$item" in
-    .|..|.git|.config)
+    .|..|.git|.config|.claude)
       continue
       ;;
     *)
